@@ -1759,28 +1759,59 @@ body.light-mode .preview-toolbar {
   display: flex !important;
 }
 
+.mobile-only-tab {
+  display: none !important;
+}
+
 /* ==========================================
    9. MOBILE RESPONSIVENESS & TOUCH STATES
    ========================================== */
 @media (max-width: 992px) {
+  .mobile-only-tab {
+    display: flex !important;
+  }
+
   .app-container {
     flex-direction: column;
-    overflow-y: auto;
+    position: relative;
+    overflow: hidden;
   }
   
   .controls-panel {
     width: 100%;
-    height: auto;
+    height: 100%;
     border-right: none;
-    border-bottom: 1px solid var(--border-color);
+  }
+
+  .preview-panel {
+    display: none !important;
+    position: absolute;
+    top: 53px; /* height of tabs-navigation */
+    left: 0;
+    width: 100% !important;
+    height: calc(100% - 53px) !important;
+    z-index: 20;
+    background-color: var(--bg-app);
+    padding: 10px !important;
+    overflow-y: auto;
   }
   
-  .preview-panel {
-    height: 750px;
+  .preview-panel.active {
+    display: flex !important;
+    flex-direction: column;
   }
   
   .paper-container {
-    padding: 20px;
+    padding: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  /* Force top-centered origin for quality automatic scale fittings */
+  .paper {
+    transform-origin: top center !important;
   }
 }
 
@@ -1802,9 +1833,25 @@ body.light-mode .preview-toolbar {
     font-size: 15px;
   }
   
-  .header-actions .btn-secondary,
-  .header-actions #btn-reset {
+  /* Show all features on mobile, but keep them ultra-compact */
+  .header-actions .btn span {
     display: none;
+  }
+  
+  .header-actions .btn {
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  
+  .header-actions .btn-icon {
+    width: 36px;
+    height: 36px;
   }
   
   .panel-scroll-container {
@@ -1820,8 +1867,17 @@ body.light-mode .preview-toolbar {
     flex: 0 0 100% !important;
   }
   
-  .preview-panel {
-    height: 550px;
+  .preview-toolbar {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    height: auto !important;
+  }
+  
+  .scale-controls {
+    width: 100%;
+    justify-content: center;
   }
 }
 
