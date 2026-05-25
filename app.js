@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnPrintTop = document.getElementById('btn-print-top');
   
   // Input fields (Simplified Core Fields)
+  const selectPredefinedCollege = document.getElementById('select-predefined-college');
+  const logoUploadWrapper = document.querySelector('.logo-upload-wrapper');
   const inputCollegeName = document.getElementById('input-college-name');
   const inputLogoFile = document.getElementById('input-logo-file');
   const logoDropzone = document.getElementById('logo-dropzone');
@@ -98,6 +100,22 @@ document.addEventListener('DOMContentLoaded', () => {
     </svg>
   `;
 
+  // Database of pre-defined institutions
+  const institutionDatabase = {
+    custom: {
+      name: "",
+      primaryColor: "#111827",
+      secondaryColor: "#3b82f6",
+      logoSvg: defaultSvgCrest
+    },
+    hit: {
+      name: "Heritage Institute of Technology Kolkata",
+      primaryColor: "#111827",
+      secondaryColor: "#3b82f6",
+      logoSvg: `<img src="heritage_logo.jpg" alt="Heritage Logo">`
+    }
+  };
+
   // ==========================================
   // 2. STATE MANAGER
   // ==========================================
@@ -112,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Demo Example Data Set (Matching Barnik's Heritage Details)
   const demoData = {
+    predefinedCollege: "hit",
     collegeName: "Heritage Institute of Technology Kolkata",
     courseName: "Introduction to Complex and Fourier Transform",
     courseCode: "MTH2101",
@@ -131,7 +150,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Default values to restore on Reset
   const defaultData = {
-    collegeName: "",
+    predefinedCollege: "hit",
+    collegeName: "Heritage Institute of Technology Kolkata",
     courseName: "",
     courseCode: "",
     studentName: "",
@@ -262,6 +282,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 6. LOGO UPLOADER & SVG CREST ENGINE
   // ==========================================
+  function updateCollegeLogo() {
+    const selectedCollege = selectPredefinedCollege.value;
+    
+    if (selectedCollege !== 'custom' && institutionDatabase[selectedCollege]) {
+      const svgCode = institutionDatabase[selectedCollege].logoSvg;
+      paperCollegeLogo.innerHTML = svgCode;
+      paperWatermarkLogo.innerHTML = svgCode;
+      logoUploadWrapper.classList.add('collapsed');
+    } else {
+      logoUploadWrapper.classList.remove('collapsed');
+      if (appState.logoDataUrl) {
+        paperCollegeLogo.innerHTML = `<img src="${appState.logoDataUrl}" alt="College Logo">`;
+        paperWatermarkLogo.innerHTML = `<img src="${appState.logoDataUrl}" alt="College Watermark">`;
+      } else {
+        paperCollegeLogo.innerHTML = defaultSvgCrest;
+        paperWatermarkLogo.innerHTML = defaultSvgCrest;
+      }
+    }
+  }
+
   function setupLogo(dataUrl) {
     if (dataUrl) {
       appState.logoDataUrl = dataUrl;
@@ -270,22 +310,13 @@ document.addEventListener('DOMContentLoaded', () => {
       logoUploadedImg.src = dataUrl;
       uploadPrompt.classList.add('hidden');
       uploadPreview.classList.remove('hidden');
-
-      // Update paper live preview
-      paperCollegeLogo.innerHTML = `<img src="${dataUrl}" alt="College Logo">`;
-      
-      // Update watermark background
-      paperWatermarkLogo.innerHTML = `<img src="${dataUrl}" alt="College Watermark">`;
     } else {
-      // Restore default vector SVG crest
       appState.logoDataUrl = null;
       uploadPrompt.classList.remove('hidden');
       uploadPreview.classList.add('hidden');
       logoUploadedImg.src = "";
-      
-      paperCollegeLogo.innerHTML = defaultSvgCrest;
-      paperWatermarkLogo.innerHTML = defaultSvgCrest;
     }
+    updateCollegeLogo();
     saveToLocalStorage();
   }
 
@@ -343,6 +374,20 @@ document.addEventListener('DOMContentLoaded', () => {
     e.stopPropagation();
     inputLogoFile.value = ""; // clear file pointer
     setupLogo(null);
+  });
+
+  // Pre-defined college dropdown listener
+  selectPredefinedCollege.addEventListener('change', () => {
+    const selected = selectPredefinedCollege.value;
+    if (selected !== 'custom' && institutionDatabase[selected]) {
+      const data = institutionDatabase[selected];
+      inputCollegeName.value = data.name;
+      viewCollegeName.textContent = data.name;
+      updateColors(data.primaryColor, data.secondaryColor);
+      removeActivePresetClass();
+    }
+    updateCollegeLogo();
+    saveToLocalStorage();
   });
 
   // ==========================================
@@ -503,6 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Populate data fields
   function applyDataset(data) {
+    selectPredefinedCollege.value = data.predefinedCollege || 'custom';
     inputCollegeName.value = data.collegeName;
     inputCourseName.value = data.courseName;
     inputCourseCode.value = data.courseCode;
@@ -512,6 +558,8 @@ document.addEventListener('DOMContentLoaded', () => {
     inputSection.value = data.section;
     inputYear.value = data.year;
     inputSemester.value = data.semester;
+
+    updateCollegeLogo();
 
     // Apply design variables
     toggleWatermark.checked = data.watermarkEnabled;
@@ -638,7 +686,8 @@ document.addEventListener('DOMContentLoaded', () => {
       signaturesEnabled: toggleSignatures.checked,
       borderEnabled: toggleBorder.checked,
       guidelinesEnabled: toggleGuidelines.checked,
-      size: appState.currentSize
+      size: appState.currentSize,
+      predefinedCollege: selectPredefinedCollege.value
     };
     localStorage.setItem('unisheet_state_v4', JSON.stringify(designState));
   }
@@ -662,6 +711,9 @@ document.addEventListener('DOMContentLoaded', () => {
         inputSection.value = form.section || "";
         inputYear.value = form.year || "";
         inputSemester.value = form.semester || "";
+
+        // Restore selectPredefinedCollege selection
+        selectPredefinedCollege.value = state.predefinedCollege || 'custom';
 
         // Restore logo
         if (state.logoData) {

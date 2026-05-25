@@ -452,6 +452,18 @@ body.light-mode .input-field input::placeholder {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-height: 250px;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height var(--transition-smooth), opacity var(--transition-smooth), margin var(--transition-smooth), gap var(--transition-smooth);
+}
+
+.logo-upload-wrapper.collapsed {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  margin: 0;
+  gap: 0;
 }
 
 .logo-upload-wrapper > label {

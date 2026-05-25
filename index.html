@@ -79,9 +79,20 @@
               </div>
               <div class="group-content">
                 <div class="input-field">
-                  <label for="input-college-name">College / University Name</label>
-                  <input type="text" id="input-college-name" placeholder="e.g. Heritage Institute of Technology Kolkata" autocomplete="off">
+                  <label for="select-predefined-college">Select Institution</label>
+                  <div class="selector-dropdown">
+                    <select id="select-predefined-college">
+                      <option value="hit" selected>Heritage Institute of Technology, Kolkata</option>
+                      <option value="custom">Custom / Other (Upload Shield Below)</option>
+                    </select>
+                  </div>
                 </div>
+
+                <div class="input-field">
+                  <label for="input-college-name">College / University Name</label>
+                  <input type="text" id="input-college-name" value="Heritage Institute of Technology Kolkata" placeholder="e.g. Heritage Institute of Technology Kolkata" autocomplete="off">
+                </div>
+
                 
                 <div class="logo-upload-wrapper">
                   <label>College Logo / Shield</label>
@@ -406,22 +417,11 @@
               <!-- Top: College / University Brand -->
               <div class="section-college">
                 <div class="college-name-container">
-                  <h2 id="view-college-name" class="college-name">YOUR COLLEGE NAME</h2>
+                  <h2 id="view-college-name" class="college-name">Heritage Institute of Technology Kolkata</h2>
                 </div>
                 
                 <div class="college-logo-container" id="paper-college-logo">
-                  <!-- Gorgeous Default HIT style crest -->
-                  <svg id="default-svg-crest" viewBox="0 0 100 100" class="crest-svg" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="45" class="crest-shield" fill="none" stroke="var(--primary-color)" stroke-width="2.5"/>
-                    <circle cx="50" cy="50" r="41" fill="none" stroke="var(--secondary-color)" stroke-opacity="0.5" stroke-width="1"/>
-                    <path d="M50 20 C65 20, 75 35, 75 50 C75 65, 60 78, 50 82 C40 78, 25 65, 25 50 C25 35, 35 20, 50 20 Z" fill="none" stroke="var(--primary-color)" stroke-width="1.5"/>
-                    <path d="M50 25 C60 28, 68 38, 68 50 C68 62, 58 72, 50 76 C42 72, 32 62, 32 50 C32 38, 40 28, 50 25 Z" fill="var(--secondary-color)" fill-opacity="0.15" stroke="var(--secondary-color)" stroke-width="1"/>
-                    <circle cx="50" cy="50" r="18" fill="var(--primary-color)"/>
-                    <path d="M42 45 L50 38 L58 45 L58 58 L42 58 Z" fill="white"/>
-                    <path d="M42 58 C45 61, 55 61, 58 58" fill="none" stroke="white" stroke-width="1.5"/>
-                    <text x="50" y="52" fill="white" font-family="'Inter', sans-serif" font-size="6" font-weight="bold" text-anchor="middle">HIT</text>
-                    <path d="M30 50 A 20 20 0 0 0 70 50" fill="none" stroke="var(--secondary-color)" stroke-width="1.5" stroke-dasharray="1 1.5"/>
-                  </svg>
+                  <img src="heritage_logo.jpg" alt="Heritage Logo">
                 </div>
                 
                 <div class="college-divider"></div>
