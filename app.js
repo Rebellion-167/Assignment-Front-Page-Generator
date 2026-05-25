@@ -128,18 +128,18 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedFont: 'font-modern'
   };
 
-  // Demo Example Data Set (Matching Barnik's Heritage Details)
+  // Demo Example Data Set
   const demoData = {
     predefinedCollege: "hit",
     collegeName: "Heritage Institute of Technology Kolkata",
     courseName: "Introduction to Complex and Fourier Transform",
     courseCode: "MTH2101",
-    studentName: "Barnik Chakraborty",
-    rollNo: "2452172",
-    deptName: "ECE",
-    section: "C",
+    studentName: "John Doe",
+    rollNo: "12000123",
+    deptName: "CSE",
+    section: "A",
     year: "Second",
-    semester: "IV",
+    semester: "III",
     primaryColor: "#111827",
     secondaryColor: "#3b82f6",
     watermarkEnabled: true,
