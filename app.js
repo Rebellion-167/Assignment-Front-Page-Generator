@@ -186,6 +186,9 @@ document.addEventListener('DOMContentLoaded', () => {
           pane.classList.remove('active');
         }
       });
+
+      // Recalculate preview scale on tab changes
+      setTimeout(fitPaperToViewport, 50);
     });
   });
 
@@ -495,10 +498,15 @@ document.addEventListener('DOMContentLoaded', () => {
     zoomLevelLabel.textContent = `${Math.round(appState.zoomScale * 100)}%`;
     assignmentPaper.style.setProperty('--paper-zoom', appState.zoomScale);
     
-    // Set matching container heights to ensure proper scrolling height
+    // Calculate and set scaled dimensions on the layout wrapper to prevent layout footprint overflow
+    const paperWidth = appState.currentSize === 'a4' ? 210 : 215.9; // in mm
     const paperHeight = appState.currentSize === 'a4' ? 297 : 279.4; // in mm
-    const scaledHeightPx = (paperHeight * 3.779527559) * appState.zoomScale; // convert mm to px & scale
-    paperContainer.style.minHeight = `${scaledHeightPx + 80}px`;
+    
+    const paperLayoutWrapper = document.getElementById('paper-layout-wrapper');
+    if (paperLayoutWrapper) {
+      paperLayoutWrapper.style.width = `${paperWidth * appState.zoomScale}mm`;
+      paperLayoutWrapper.style.height = `${paperHeight * appState.zoomScale}mm`;
+    }
   }
 
   // Fit cover page to the editor viewport elegantly

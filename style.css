@@ -1088,12 +1088,21 @@ body.light-mode .preview-toolbar {
   position: relative;
 }
 
+/* The A4/Letter Mock Sheet Wrapper */
+.paper-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  transition: width 0.3s, height 0.3s;
+}
+
 /* The A4/Letter Mock Sheet */
 .paper {
   background-color: #ffffff;
   color: #1f2937;
-  position: relative;
-  transform-origin: top center;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  transform-origin: top left !important;
   transform: scale(var(--paper-zoom));
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), 0 1px 8px rgba(0,0,0,0.1);
   box-sizing: border-box;
@@ -1101,6 +1110,7 @@ body.light-mode .preview-toolbar {
   display: flex;
   flex-direction: column;
   transition: width 0.3s, height 0.3s, box-shadow var(--transition-smooth);
+  margin: 0 !important;
 }
 
 /* Standard dimensions for letter ratio and A4 ratio */
@@ -1930,8 +1940,17 @@ body.light-mode .preview-toolbar {
   }
 
   /* Force sheet to print as exact size, hiding mock box-shadows */
+  .paper-wrapper {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    display: block !important;
+  }
+
   .paper {
+    position: relative !important;
     transform: scale(1) !important;
+    transform-origin: top left !important;
     margin: 0 !important;
     border: none !important;
     box-shadow: none !important;
