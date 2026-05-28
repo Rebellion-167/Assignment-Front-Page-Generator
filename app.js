@@ -474,6 +474,18 @@ document.addEventListener('DOMContentLoaded', () => {
     saveToLocalStorage();
   });
 
+  // Inject and dynamically update @page style to match size toggles precisely when saving to PDF
+  function updatePrintPageSize() {
+    let styleEl = document.getElementById('print-page-size-style');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'print-page-size-style';
+      document.head.appendChild(styleEl);
+    }
+    const sizeName = appState.currentSize === 'letter' ? 'letter' : 'A4';
+    styleEl.innerHTML = `@media print { @page { size: ${sizeName}; margin: 0; } }`;
+  }
+
   // Size buttons (A4 vs Letter)
   btnSizeToggle.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -485,6 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       assignmentPaper.className = assignmentPaper.className.replace(/size-\S+/g, `size-${size}`);
       
+      updatePrintPageSize();
       saveToLocalStorage();
       setTimeout(fitPaperToViewport, 50);
     });
@@ -634,14 +647,15 @@ document.addEventListener('DOMContentLoaded', () => {
       
       selectFontPairing.value = "font-modern";
       appState.selectedFont = "font-modern";
-
+ 
       btnSizeToggle.forEach(b => b.classList.remove('active'));
       document.querySelector('[data-size="a4"]').classList.add('active');
       appState.currentSize = 'a4';
-
+ 
       localStorage.removeItem('unisheet_state_v4');
       localStorage.removeItem('unisheet_form_data_v4');
       
+      updatePrintPageSize();
       fitPaperToViewport();
     }
   });
@@ -800,16 +814,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         syncAllFields();
+        updatePrintPageSize();
         return;
-
+ 
       } catch (err) {
         console.warn("Could not read localstorage caches, restoring defaults.", err);
       }
     }
-
+ 
     // Default Fallback Initializer
     applyDataset(defaultData);
     setupLogo(null);
+    updatePrintPageSize();
   }
 
   // ==========================================
